@@ -1,0 +1,177 @@
+{
+ "titre": "Et si… le phosphate du Maroc était dans ta paie ?",
+ "pays": "maroc",
+ "langue_voix": "darija",
+ "langue_sous_titres": "fr",
+ "voix": "Badr – Warm Moroccan Darija Narrator",
+ "legende": "Le Maroc a 68 % des réserves mondiales de phosphate. Et toi, tu touches combien ? Sources dans la vidéo. #maroc #economie #phosphate #salaire #etsi",
+ "sources": {
+  "usgs": {
+   "court": "USGS, Mineral Commodity Summaries 2025",
+   "lien": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-phosphate.pdf"
+  },
+  "ocp": {
+   "court": "Groupe OCP, résultats annuels 2024 (communiqué du 27/02/2025)",
+   "lien": "https://www.fnh.ma/uploads/communiques/67c171b5eed11_CP OCP Q4_Publication résultats_L 12,5cm x H 18cm_27022025_vFR.pdf"
+  },
+  "cnss_salaires": {
+   "court": "CNSS, rapport statistique 2025",
+   "lien": "https://telquel.ma/instant-t/2026/09/10/cnss-en-2025-57-des-salaries-declares-percevaient-un-salaire-inferieur-ou-egal-a-4-000-dirhams_2006947/"
+  },
+  "cnss_effectif": {
+   "court": "CNSS, rapport statistique 2025 : 4,22 millions de salariés déclarés",
+   "lien": "https://aujourdhui.ma/?p=525247"
+  },
+  "nbim": {
+   "court": "Norges Bank Investment Management, rapport annuel 2025",
+   "lien": "https://www.nbim.no/en/news-and-insights/reports/2025/annual-report-2025/"
+  },
+  "norskpetroleum": {
+   "court": "Norsk Petroleum, gestion des revenus",
+   "lien": "https://www.norskpetroleum.no/en/economy/management-of-revenues/"
+  },
+  "calcul": {
+   "court": "Calcul : 96 989 MDH (OCP 2024) ÷ 4,22 millions de salariés (CNSS 2025)",
+   "lien": ""
+  }
+ },
+ "phrases": [
+  {
+   "darija": "واش عرفتي بلي تحت رجلينا كاين أكبر كنز ديال الفوسفاط فالعالم؟",
+   "fr": "Tu savais que sous nos pieds se trouve le plus grand trésor de phosphate du monde ?",
+   "scene": "carte_maroc",
+   "source": "usgs"
+  },
+  {
+   "darija": "خمسين مليار طن.",
+   "fr": "Cinquante milliards de tonnes.",
+   "scene": "nombre",
+   "valeur": "50 000 000 000",
+   "unite": "tonnes de phosphate",
+   "source": "usgs"
+  },
+  {
+   "darija": "يعني تقريبا تمانية وستين فالمية ديال الفوسفاط اللي كاين فالأرض كاملة.",
+   "fr": "Environ 68 % de tout le phosphate de la planète.",
+   "scene": "pourcentage",
+   "valeur": 68,
+   "source": "usgs"
+  },
+  {
+   "darija": "والفوسفاط ماشي غير حجر، منو كيتصنعو الأسمدة اللي كتحتاجها الفلاحة فالعالم كامل.",
+   "fr": "Et ce n'est pas qu'un caillou : on en fait les engrais dont toute l'agriculture du monde a besoin.",
+   "scene": "engrais"
+  },
+  {
+   "darija": "فعام ألفين وأربعة وعشرين، المكتب الشريف للفوسفاط دار رقم معاملات ديال تقريبا سبعة وتسعين مليار درهم.",
+   "fr": "En 2024, l'OCP a fait un chiffre d'affaires d'environ 97 milliards de dirhams.",
+   "scene": "billets",
+   "valeur": "96 989 000 000",
+   "unite": "DH de chiffre d'affaires",
+   "source": "ocp"
+  },
+  {
+   "darija": "سبعة وتسعين مليار، فعام واحد.",
+   "fr": "97 milliards. En une seule année.",
+   "scene": "nombre",
+   "valeur": "97 MILLIARDS",
+   "unite": "en un an",
+   "source": "ocp"
+  },
+  {
+   "darija": "دابا، شوف الجهة الأخرى.",
+   "fr": "Maintenant, regarde l'autre côté.",
+   "scene": "bascule"
+  },
+  {
+   "darija": "فعام ألفين وخمسة وعشرين، الأجر المتوسط ديال الخدامين المصرحين فالضمان الاجتماعي كان ستة آلاف وميا وتسعة وأربعين درهم.",
+   "fr": "En 2025, le salaire moyen des salariés déclarés à la CNSS : 6 149 DH.",
+   "scene": "fiche_paie",
+   "valeur": "6 149",
+   "source": "cnss_salaires"
+  },
+  {
+   "darija": "ولكن المتوسط كيكذب شوية، حيت الناس اللي كيشدو بزاف كيطلعوه.",
+   "fr": "Mais la moyenne ment un peu : les gros salaires la tirent vers le haut.",
+   "scene": "barres",
+   "source": "cnss_salaires",
+   "moyenne": 6149,
+   "mediane": 3363
+  },
+  {
+   "darija": "الأجر الوسطي، يعني اللي نص الخدامين كيشدو أقل منو، هو غير تلت آلاف وتلت مية وتلاتة وستين درهم.",
+   "fr": "Le salaire médian, sous lequel gagne la moitié des salariés : 3 363 DH seulement.",
+   "scene": "fiche_paie",
+   "valeur": "3 363",
+   "source": "cnss_salaires"
+  },
+  {
+   "darija": "وسبعة وخمسين فالمية كيشدو أقل من ربع آلاف درهم فالشهر.",
+   "fr": "Et 57 % gagnent moins de 4 000 DH par mois.",
+   "scene": "foule",
+   "valeur": 57,
+   "source": "cnss_salaires"
+  },
+  {
+   "darija": "إيوا، دير معايا واحد الحساب صغير.",
+   "fr": "Alors, fais un petit calcul avec moi.",
+   "scene": "calcul_titre",
+   "operation": [
+    "96 989 000 000 DH",
+    "divisé par 4 220 000",
+    "= ?"
+   ],
+   "source": "calcul"
+  },
+  {
+   "darija": "يلا قسمنا رقم المعاملات ديال عام واحد ديال الفوسفاط على ربعة ملايين وميتين وعشرين ألف خدام مصرح،",
+   "fr": "Si on partageait le chiffre d'affaires d'une année de phosphate entre les 4,22 millions de salariés déclarés…",
+   "scene": "partage",
+   "source": "calcul"
+  },
+  {
+   "darija": "كل واحد غادي ياخد تقريبا تلاتة وعشرين ألف درهم فالعام.",
+   "fr": "…chacun recevrait environ 23 000 DH par an.",
+   "scene": "nombre",
+   "valeur": "≈ 23 000 DH",
+   "unite": "par salarié et par an",
+   "source": "calcul"
+  },
+  {
+   "darija": "عارف، هادا رقم معاملات، ماشي ربح، وماشي كلشي كيمشي لجيب الدولة.",
+   "fr": "Je sais : c'est un chiffre d'affaires, pas un bénéfice, et tout ne va pas dans les caisses de l'État.",
+   "scene": "nuance"
+  },
+  {
+   "darija": "ولكن شوف شنو دارت النرويج بالبترول ديالها.",
+   "fr": "Mais regarde ce que la Norvège a fait de son pétrole.",
+   "scene": "carte_norvege"
+  },
+  {
+   "darija": "حطات الفلوس فصندوق للشعب، وفآخر ألفين وخمسة وعشرين وصل لواحد وعشرين ألف مليار كرونة.",
+   "fr": "Elle a mis l'argent dans un fonds pour le peuple : fin 2025, 21 268 milliards de couronnes.",
+   "scene": "coffre",
+   "valeur": "21 268 MILLIARDS",
+   "unite": "de couronnes",
+   "source": "nbim"
+  },
+  {
+   "darija": "يعني تقريبا تلاتة ملايين وتمن مية ألف كرونة لكل نرويجي.",
+   "fr": "Environ 3,8 millions de couronnes par Norvégien.",
+   "scene": "nombre",
+   "valeur": "3,8 MILLIONS",
+   "unite": "de couronnes par habitant",
+   "source": "norskpetroleum"
+  },
+  {
+   "darija": "وحنا؟ عندنا الكنز. شنو غادي يوقع يلا ولا كل درهم ديالو كيبان فالأجرة ديالك؟",
+   "fr": "Et nous ? On a le trésor. Et si chaque dirham se voyait enfin sur ta fiche de paie ?",
+   "scene": "question"
+  },
+  {
+   "darija": "تابع الصفحة. الحلقة الجاية: كيفاش ولات الدول غنية بالموارد ديالها.",
+   "fr": "Abonne-toi. Prochain épisode : comment des pays sont devenus riches grâce à leurs ressources.",
+   "scene": "fin"
+  }
+ ]
+}
