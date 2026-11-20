@@ -1,4 +1,4 @@
-// Les personnages « mignons » et toutes leurs expressions (référence : node pipeline/roblox/render3d.js videos/03-personnages --preview shots).
+// Les personnages « mignons » et toutes leurs expressions (référence : node formats/dans_cette_ville/moteur/render3d.js videos/03-personnages --preview shots).
 let WD, A;
 const EXPR = ['smile', 'grin', 'laugh', 'sad', 'cry', 'shock', 'scared', 'worried', 'determined', 'angry', 'love', 'stars', 'smug', 'wink', 'sleepy', 'neutral'];
 export function setup(wd) {

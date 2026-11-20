@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installation sur Ubuntu Server 22.04/24.04. À lancer depuis ce dossier : bash install.sh
 set -euo pipefail
-D="$(cd "$(dirname "$0")" && pwd)"; BOT="$D/pipeline/ville"
+D="$(cd "$(dirname "$0")" && pwd)"; BOT="$D/commun"
 echo "== Paquets système (ffmpeg, imagemagick, python)"
 sudo apt-get update -qq
 sudo apt-get install -y -qq ffmpeg imagemagick python3-venv curl ca-certificates xvfb xauth >/dev/null

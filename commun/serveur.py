@@ -6,7 +6,7 @@ File : data/file_attente/<histoire>.json = {"dossier": …, "priorite": "vite"|"
 import os, json, time, signal, pathlib, subprocess
 from ville import DATA, env
 
-ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent.parent))
+ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent))
 
 FILE = DATA / "file_attente"; FILE.mkdir(exist_ok=True)
 EN_COURS = DATA / "en_cours.json"

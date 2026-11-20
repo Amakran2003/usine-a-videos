@@ -8,7 +8,7 @@
 //         choisies par gpu_sonde.js ; s'arrête (code 3) si le dessin retombe en logiciel
 // Sert /mnt/project-files en local, ouvre index.html dans Chromium (WebGL logiciel), capture chaque image -> ffmpeg.
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
-const ROOT = process.env.VILLE_ROOT || path.resolve(__dirname, '../..'); const vdir = process.argv[2]; const a = process.argv.slice(3); const arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
+const ROOT = process.env.VILLE_ROOT || path.resolve(__dirname, '../../..'); const vdir = process.argv[2]; const a = process.argv.slice(3); const arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const fps = +arg('--fps', 30); const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf' };
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
 const th = arg('--theme'), workers = Math.max(1, +arg('--workers', 1) || 1), hq = a.includes('--hq'), gpu = a.includes('--gpu'), controle = a.includes('--controle');
@@ -47,7 +47,7 @@ else srv.listen(0, async () => {
   const browser = await chromium.launch(lancement());
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exit(1); }); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto(`http://localhost:${port}/pipeline/roblox/index.html?v=${encodeURIComponent(vdir)}${th ? '&theme=' + encodeURIComponent(th) : ''}${hq ? '&hq=1' : ''}${controle ? '&controle=1' : ''}`);
+  await page.goto(`http://localhost:${port}/formats/dans_cette_ville/moteur/index.html?v=${encodeURIComponent(vdir)}${th ? '&theme=' + encodeURIComponent(th) : ''}${hq ? '&hq=1' : ''}${controle ? '&controle=1' : ''}`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 300000 });   // serveur chargé : le monde 3D peut être long à construire
   const info = await page.evaluate(() => window.info);
   console.error(`carte : ${info.gpu}${info.hq ? ' (haute qualité)' : ''}`);

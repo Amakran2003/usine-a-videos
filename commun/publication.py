@@ -1,18 +1,18 @@
-"""Publication des vidéos sur TikTok, avec un vrai navigateur piloté (pipeline/tiktok/publier.js).
+"""Publication des vidéos sur TikTok, avec un vrai navigateur piloté (commun/tiktok/publier.js).
 
 Réglage TIKTOK_PUBLICATION dans .env :
   bouton (défaut) : la vidéo arrive sur Telegram avec un bouton « 📤 Publier sur TikTok »
   auto            : publiée sur TikTok dès qu'elle est prête
   non             : jamais
-La session TikTok vient de pipeline/tiktok/connexion.js (lancé une fois sur ton ordinateur), copiée dans data/tiktok_session.json.
+La session TikTok vient de commun/tiktok/connexion.js (lancé une fois sur ton ordinateur), copiée dans data/tiktok_session.json.
 
   python publication.py <dossier_histoire> [--essai]   publie à la main (--essai : tout sauf le clic sur « Publier »)
 """
 import os, sys, json, html, random, shutil, pathlib, subprocess, datetime, fcntl
 from ville import env, log, DATA, say, tg, chat, histoire, en_pause, apres_pause, quand_txt
 
-ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent.parent))
-SCRIPT = ROOT / "pipeline" / "tiktok" / "publier.js"
+ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent))
+SCRIPT = ROOT / "commun" / "tiktok" / "publier.js"
 SESSION = pathlib.Path(env("TIKTOK_SESSION", DATA / "tiktok_session.json"))
 DUREE_MAX_S = 25 * 60
 A_PUBLIER = DATA / "a_publier"; A_PUBLIER.mkdir(exist_ok=True)   # vidéos auto prêtes pendant la pause de nuit

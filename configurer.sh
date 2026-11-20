@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Remplit pipeline/ville/.env (sans afficher les clés), vérifie chaque clé, puis démarre le bot.
+# Remplit commun/.env (sans afficher les clés), vérifie chaque clé, puis démarre le bot.
 # À lancer sur le serveur, après install.sh :  bash configurer.sh
 set -euo pipefail
-D="$(cd "$(dirname "$0")" && pwd)"; BOT="$D/pipeline/ville"; ENV="$BOT/.env"; PY="$BOT/.venv/bin/python"
+D="$(cd "$(dirname "$0")" && pwd)"; BOT="$D/commun"; ENV="$BOT/.env"; PY="$BOT/.venv/bin/python"
 [ -f "$ENV" ] || cp "$BOT/.env.example" "$ENV"; chmod 600 "$ENV"
 CLAUDE_BIN="$(grep -E '^CLAUDE_BIN=' "$ENV" | cut -d= -f2- || true)"; CLAUDE_BIN="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
 

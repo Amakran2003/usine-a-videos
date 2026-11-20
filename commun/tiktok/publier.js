@@ -1,5 +1,5 @@
 // Publie une vidéo sur TikTok via TikTok Studio, avec la session enregistrée par connexion.js.
-//   node pipeline/tiktok/publier.js <video.mp4> <legende.txt> [--essai] [--prive] [--voir] [--session f.json] [--captures dossier]
+//   node commun/tiktok/publier.js <video.mp4> <legende.txt> [--essai] [--prive] [--voir] [--session f.json] [--captures dossier]
 // --essai : fait tout (upload, légende) SAUF appuyer sur « Publier » ; --voir : fenêtre visible (sinon invisible).
 // Une capture d'écran par étape dans --captures (par défaut <dossier de la vidéo>/build/tiktok/).
 // Dernière ligne de sortie : {"ok": true|false, ...} en JSON (lue par publication.py).
@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 
 const a = process.argv.slice(2); const arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const [VIDEO, LEGENDE] = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && ['--session', '--captures'].includes(a[i - 1])));
-const SESSION = path.resolve(arg('--session', path.join(__dirname, '../ville/data/tiktok_session.json')));
+const SESSION = path.resolve(arg('--session', path.join(__dirname, '../data/tiktok_session.json')));
 const CAP = path.resolve(arg('--captures', path.join(path.dirname(path.resolve(VIDEO || '.')), 'build/tiktok')));
 const ESSAI = a.includes('--essai'), VOIR = a.includes('--voir'), PRIVE = a.includes('--prive');   // --prive : visible par toi seul
 const UPLOAD_URLS = ['https://www.tiktok.com/tiktokstudio/upload?lang=fr', 'https://www.tiktok.com/creator-center/upload?lang=fr'];
@@ -62,7 +62,7 @@ async function rendrePrive(page, f) {               // « Qui peut voir cette pu
 (async () => {
   if (!VIDEO || !LEGENDE) fin({ ok: false, error: 'usage : publier.js <video.mp4> <legende.txt> [--essai]' }, 2);
   for (const [f, quoi] of [[VIDEO, 'vidéo'], [LEGENDE, 'légende']]) if (!fs.existsSync(f)) fin({ ok: false, error: `${quoi} introuvable : ${f}` }, 2);
-  if (!fs.existsSync(SESSION)) fin({ ok: false, error: 'pas de session TikTok : lance pipeline/tiktok/connexion.js sur ton ordinateur' }, 2);
+  if (!fs.existsSync(SESSION)) fin({ ok: false, error: 'pas de session TikTok : lance commun/tiktok/connexion.js sur ton ordinateur' }, 2);
   fs.mkdirSync(CAP, { recursive: true }); for (const x of fs.readdirSync(CAP)) if (x.endsWith('.png')) fs.rmSync(path.join(CAP, x));
   const texte = fs.readFileSync(LEGENDE, 'utf8').slice(0, 2000);
 
@@ -73,7 +73,7 @@ async function rendrePrive(page, f) {               // « Qui peut voir cette pu
     let f = null;
     for (const url of UPLOAD_URLS) {
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90e3 }); await page.waitForTimeout(7000);
-      if (/\/login/.test(page.url())) { await capture(page, 'connexion'); throw new Error('session TikTok expirée : relance pipeline/tiktok/connexion.js sur ton ordinateur'); }
+      if (/\/login/.test(page.url())) { await capture(page, 'connexion'); throw new Error('session TikTok expirée : relance commun/tiktok/connexion.js sur ton ordinateur'); }
       await fermerBandeaux(page); f = await zone(page); if (f) break;
     }
     await capture(page, 'page-upload');

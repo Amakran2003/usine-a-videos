@@ -1,5 +1,5 @@
 // Relève les statistiques de tes dernières vidéos dans TikTok Studio (lecture seule : rien n'est modifié, la session n'est pas réécrite).
-//   node pipeline/tiktok/stats.js <session.json> <sortie.json> [nombre de vidéos, 8 par défaut] [depuis : horodatage unix]
+//   node commun/tiktok/stats.js <session.json> <sortie.json> [nombre de vidéos, 8 par défaut] [depuis : horodatage unix]
 // « depuis » : seules les vidéos publiées après ce moment sont ouvertes (la date est lue dans l'identifiant de la vidéo).
 // Lit les données que TikTok Studio charge pour ses propres graphiques (aweme/v2/data/insight, getPenaltyDetails) :
 // courbe de rétention seconde par seconde, % jusqu'au bout, temps moyen, sources du trafic, vues, likes, commentaires, partages,
@@ -54,9 +54,9 @@ function extraire(id, reponses) {
   });
   try {
     await p.goto('https://www.tiktok.com/tiktokstudio/comment', { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(ATTENTE_MS); await fermer(p);
-    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance pipeline/tiktok/connexion.js sur ton ordinateur' }, 1); }
+    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance commun/tiktok/connexion.js sur ton ordinateur' }, 1); }
     await p.goto('https://www.tiktok.com/tiktokstudio/content', { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(ATTENTE_MS); await fermer(p);
-    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance pipeline/tiktok/connexion.js sur ton ordinateur' }, 1); }
+    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance commun/tiktok/connexion.js sur ton ordinateur' }, 1); }
     const liens = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href));
     const ids = [...new Set(liens.filter(h => /video\/\d|analytics\/\d|\/\d{17,}/.test(h)).map(u => (u.match(/(\d{17,20})/) || [])[1]).filter(Boolean))].filter(id => publieeLe(id) >= +DEPUIS).slice(0, +MAX);
     const videos = [];

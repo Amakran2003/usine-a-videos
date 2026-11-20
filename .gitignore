@@ -4,7 +4,7 @@
 **/data/tiktok_session.json
 
 # Données du bot (mémoire, stats, histoires, voix, collection d'inspiration) : elles vivent sur le serveur
-pipeline/ville/data/
+commun/data/
 
 # Vidéos produites et fichiers de rendu
 videos/20*/
@@ -16,7 +16,7 @@ videos/**/build/*
 *.wav
 
 # Musique de fond (39 Mo, sur le serveur et sur le Mac)
-pipeline/roblox/musique/
+formats/dans_cette_ville/moteur/musique/
 
 # Environnements et caches
 .venv/

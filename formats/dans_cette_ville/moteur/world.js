@@ -80,7 +80,7 @@ export function sign(text, w, h, bg, fg, font = 'Archivo Black') {
   return mesh(new THREE.BoxGeometry(w, h, 0.25), [mat('#ddd'), mat('#ddd'), mat('#ddd'), mat('#ddd'), new THREE.MeshStandardMaterial({ map: t, roughness: .6 }), mat('#ddd')]);
 }
 
-// ---------- décor : un thème par vidéo (pipeline/roblox/themes.json), même plan de rue pour tous ----------
+// ---------- décor : un thème par vidéo (formats/dans_cette_ville/moteur/themes.json), même plan de rue pour tous ----------
 export const town = new THREE.Group(); scene.add(town);
 export let theme = null;                        // thème résolu : couleurs et formes, lisible dans shots.js (WD.theme)
 let glassMats = [], lampMat = null;

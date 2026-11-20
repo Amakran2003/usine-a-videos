@@ -4,7 +4,7 @@ const q = new URLSearchParams(location.search); const vdir = q.get('v');
 const script = await (await fetch(`/${vdir}/script.json`)).json();
 const timings = await (await fetch(`/${vdir}/build/timings.json`)).json();
 const shots = await import(`/${vdir}/shots.js`);
-const presets = await (await fetch('/pipeline/roblox/themes.json')).json();
+const presets = await (await fetch('/formats/dans_cette_ville/moteur/themes.json')).json();
 await document.fonts.load('40px "Archivo Black"'); await document.fonts.load('800 40px "Bricolage Grotesque"');
 // décor : script.theme (nom ou {base, ...}), ou ?theme=nom pour essayer un autre décor sans toucher au script
 WD.buildWorld(q.get('theme') || script.theme || 'classique', presets); shots.setup(WD);

@@ -1,15 +1,15 @@
 # Fabriquer les plans 3D d'une vidéo « Dans cette ville… »
 
-Tu travailles depuis la racine (dossier qui contient `pipeline/` et `videos/`) et tu y restes : pas de `cd` (tes commandes et tes droits d'écriture sont prévus depuis la racine). La vidéo à faire est dans `videos/<nom>/` :
+Tu travailles depuis la racine (dossier qui contient `commun/`, `formats/` et `videos/`) et tu y restes : pas de `cd` (tes commandes et tes droits d'écriture sont prévus depuis la racine). La vidéo à faire est dans `videos/<nom>/` :
 - `script.json` : `segments[]` avec `text` (voix + sous-titres), `visuel` (idée de ce qu'on voit) et `shots` (vide, à remplir) ;
 - `build/timings.json` : début et fin de chaque segment (ne pas modifier) ;
 - `theme` et `decor` : le décor de la ville (voir « Le décor » plus bas) ;
 - tu écris `shots.js` et `build/events.json`, et dans `script.json` seulement `shots` et `theme` : ne modifie jamais `text` (la voix est déjà enregistrée, les sous-titres suivent `text`) ;
-- tu peux aussi créer ou compléter des assets dans `pipeline/roblox/assets/` et ajouter un décor à `pipeline/roblox/themes.json` (voir plus bas). Le reste (le moteur, le code du bot, la vidéo modèle) t'est fermé en écriture.
+- tu peux aussi créer ou compléter des assets dans `formats/dans_cette_ville/moteur/assets/` et ajouter un décor à `formats/dans_cette_ville/moteur/themes.json` (voir plus bas). Le reste (le moteur, le code du bot, la vidéo modèle) t'est fermé en écriture.
 
 Modèle à lire en premier : `videos/02-roblox-test-ballons/` (script.json + shots.js). C'est la référence de mise en scène validée par Abder (lieux, figurants, mouvements de caméra). Ses cadrages datent des anciens personnages : suis « Le cadrage » plus bas.
 Les personnages et leurs visages : `videos/03-personnages/` (toutes les coiffures et expressions ; `--preview shots` pour les voir).
-Le moteur est `pipeline/roblox/world.js` (lis-le : tout ce que tu peux appeler y est exporté).
+Le moteur est `formats/dans_cette_ville/moteur/world.js` (lis-le : tout ce que tu peux appeler y est exporté).
 
 ## Le format (vidéos TikTok verticales 1080x1920)
 - Un plan toutes les 1,5 à 3 secondes (les leçons des stats, ajoutées à ta consigne, peuvent demander plus serré au début : elles priment) : donne 1 à 3 noms de plans par segment dans `shots` (les plans d'un segment se partagent son temps, coupés sur des mots).
@@ -75,9 +75,9 @@ La ligne éditoriale ACTUELLE est dans ta consigne : c'est elle qui compte. À l
 - Le dernier plan montre clairement l'image qui fait sourire, et la tient environ 1,5 s après le dernier mot.
 
 ## La bibliothèque d'assets (carte blanche)
-`pipeline/roblox/assets/` garde ce que les vidéos ont créé : personnages spéciaux, monstres, animaux, véhicules, objets, bâtiments, éléments de décor. Le catalogue (nom et description) est dans ta consigne ; lis le fichier d'un asset avant de t'en servir.
+`formats/dans_cette_ville/moteur/assets/` garde ce que les vidéos ont créé : personnages spéciaux, monstres, animaux, véhicules, objets, bâtiments, éléments de décor. Le catalogue (nom et description) est dans ta consigne ; lis le fichier d'un asset avant de t'en servir.
 - Réutilise dès qu'un asset convient, avec ses options (couleurs, taille…).
-- S'il manque quelque chose, crée-le DANS la bibliothèque (pas seulement dans shots.js), pour que les prochaines vidéos puissent le reprendre. Inspire-toi librement de ce que montrent les vidéos à succès (fiches et leçons), sans copier un personnage existant ou une marque. Un fichier par asset, `pipeline/roblox/assets/<nom-en-kebab>.js` :
+- S'il manque quelque chose, crée-le DANS la bibliothèque (pas seulement dans shots.js), pour que les prochaines vidéos puissent le reprendre. Inspire-toi librement de ce que montrent les vidéos à succès (fiches et leçons), sans copier un personnage existant ou une marque. Un fichier par asset, `formats/dans_cette_ville/moteur/assets/<nom-en-kebab>.js` :
 ```js
 // Monstre gluant : une grosse goutte verte avec deux yeux et une bouche, qui rebondit. Options : couleur, taille, yeux.
 export const meta = { nom: 'monstre-gluant', options: { couleur: '#6ad46a', taille: 1, yeux: 2 } };
@@ -88,19 +88,19 @@ export function build(WD, o = {}) {            // renvoie un groupe THREE, posé
 }
 export function anime(g, t, o = {}) { g.scale.y = 1 + 0.08 * Math.sin(t * 6); }   // facultatif, déterministe (ne dépend que de t)
 ```
-  Dans shots.js : `import * as Gluant from '/pipeline/roblox/assets/monstre-gluant.js';` puis, dans `setup`, `A.gluant = Gluant.build(WD, {taille: 1.4}); WD.scene.add(A.gluant);` (ou `WD.addDecor(...)` pour un élément de décor fixe).
+  Dans shots.js : `import * as Gluant from '/formats/dans_cette_ville/moteur/assets/monstre-gluant.js';` puis, dans `setup`, `A.gluant = Gluant.build(WD, {taille: 1.4}); WD.scene.add(A.gluant);` (ou `WD.addDecor(...)` pour un élément de décor fixe).
 - La 1re ligne du fichier est un commentaire « Nom : ce que c'est. Options : … » : c'est elle qui apparaît dans le catalogue.
 - Un asset tient debout seul (il ne dépend que de `WD`), il est paramétrable et déterministe (`WD.rng(seed)`, jamais `Math.random()`), dans le style de la maison (`WD.rbox`, `WD.mat`, visages simples).
 - Personnage récurrent (un souffre-douleur, un rival qui revient d'une vidéo à l'autre) : un asset qui renvoie `WD.makeChar(nom, {...})` avec son apparence fixe.
 - Ne casse pas un asset existant : tu peux lui ajouter des options, jamais changer ce qu'il fait par défaut (d'anciennes vidéos s'en servent).
 
 ## Nouveaux décors
-Si `theme` vaut `"nouveau"` (le sujet demande un type de ville qui n'existe pas encore, décrit dans `decor`), crée-le : ajoute une entrée à `pipeline/roblox/themes.json` (clé en minuscules sans accents ; `label`, `emoji` et `description` obligatoires, puis les champs qui changent par rapport à « classique », avec les formes et éléments au loin listés ci-dessous), mets sa clé dans `"theme"` de script.json, et fais en assets ce que le moteur n'a pas (cheminées d'usine, rails, bâtiments spéciaux…), posés avec `WD.addDecor`. Tu peux aussi créer un nouveau décor quand l'histoire le demande vraiment, même si un autre était proposé. N'ajoute que des entrées : les décors existants ne changent pas (c'est vérifié et réparé après ton passage).
+Si `theme` vaut `"nouveau"` (le sujet demande un type de ville qui n'existe pas encore, décrit dans `decor`), crée-le : ajoute une entrée à `formats/dans_cette_ville/moteur/themes.json` (clé en minuscules sans accents ; `label`, `emoji` et `description` obligatoires, puis les champs qui changent par rapport à « classique », avec les formes et éléments au loin listés ci-dessous), mets sa clé dans `"theme"` de script.json, et fais en assets ce que le moteur n'a pas (cheminées d'usine, rails, bâtiments spéciaux…), posés avec `WD.addDecor`. Tu peux aussi créer un nouveau décor quand l'histoire le demande vraiment, même si un autre était proposé. N'ajoute que des entrées : les décors existants ne changent pas (c'est vérifié et réparé après ton passage).
 
 ## Le décor : chaque histoire a sa ville
 `script.json` contient `theme` (le décor, choisi avec le sujet) et `decor` (ce qui rend cette ville unique pour l'histoire). Le plan des rues ne change jamais (voir plus bas), mais l'aspect change complètement : sol, maisons et toits, arbres, enseignes, ciel, paysage au loin, particules.
-- Décors : la liste est dans `pipeline/roblox/themes.json` (elle s'agrandit : de nouveaux décors y sont créés) ; lis la fiche du décor choisi.
-- Voir un décor avant d'écrire les plans : `node pipeline/roblox/render3d.js videos/00-decors --preview shots --theme <nom>` (8 vues : rue, façades, arbre, place, école, visage, ciel vers le nord, ciel vers le sud ; images dans `videos/00-decors/build/preview/`).
+- Décors : la liste est dans `formats/dans_cette_ville/moteur/themes.json` (elle s'agrandit : de nouveaux décors y sont créés) ; lis la fiche du décor choisi.
+- Voir un décor avant d'écrire les plans : `node formats/dans_cette_ville/moteur/render3d.js videos/00-decors --preview shots --theme <nom>` (8 vues : rue, façades, arbre, place, école, visage, ciel vers le nord, ciel vers le sud ; images dans `videos/00-decors/build/preview/`).
 - Adapter le décor à l'histoire : dans `script.json`, remplace `"theme": "nom"` par un objet de surcharges. Tout champ de `themes.json` se surcharge, le reste vient du décor de base. Exemple :
   `"theme": {"base": "bonbons", "hall": {"sign": ["CHÂTEAU DE GUIMAUVE", "#7a3f22", "#ffe066"]}, "shop": {"sign": ["CHEZ MAMIE SUCRE", "#7a3f22", "#ffd93d"]}, "particles": {"kind": "petals", "color": "#ffb3d9", "count": 200}}`
   - enseignes : `hall` (mairie, sur la place), `shop` (boutique, place), `school` (école) sont des objets : `{"sign": [texte, fond, couleur_texte]}` (jamais une simple chaîne) ;
@@ -127,12 +127,12 @@ Si `theme` vaut `"nouveau"` (le sujet demande un type de ville qui n'existe pas 
 ## Méthode (obligatoire)
 1. Lis le script et le décor (`theme`, `decor`), regarde le décor avec `videos/00-decors`, puis décide les lieux, les personnages, les accessoires et les surcharges du décor. Remplis `shots` (et `theme` si tu le surcharges) dans `script.json` (noms de plans en snake_case, uniques).
 2. Écris `shots.js` (un plan par nom).
-3. Contrôle automatique (obligatoire) : `node pipeline/roblox/render3d.js videos/<nom> --controle` relit TOUTE la vidéo (5 instants par seconde, pas une image par plan) et liste chaque problème avec son plan et son moment :
+3. Contrôle automatique (obligatoire) : `node formats/dans_cette_ville/moteur/render3d.js videos/<nom> --controle` relit TOUTE la vidéo (5 instants par seconde, pas une image par plan) et liste chaque problème avec son plan et son moment :
    `bouché` (un personnage ou un objet tout près de la caméra couvre l'image), `caché` (ce que la caméra vise est masqué), `vide` (la caméra vise le ciel),
    `traverse` (un personnage dans un mur, un arbre, un objet ou un autre personnage), `coupé` (tête hors de l'image), `visage` (visage du sujet caché par
    quelqu'un devant), `zone` (visage sous le sous-titre ou dans une zone recouverte par TikTok), et qui le moteur a retiré. Corrige chaque problème
    (déplace la caméra, le trajet des figurants, l'objet), relance jusqu'à « Aucun problème ». Après toi, le bot relance ce contrôle : s'il reste des problèmes, il te les renvoie.
-4. Aperçu d'une image par plan : `node pipeline/roblox/render3d.js videos/<nom> --preview shots` (≈1 s par image), puis une planche :
+4. Aperçu d'une image par plan : `node formats/dans_cette_ville/moteur/render3d.js videos/<nom> --preview shots` (≈1 s par image), puis une planche :
    `montage videos/<nom>/build/preview/*.jpg -tile 6x -geometry 300x533+4+4 -background '#222' videos/<nom>/build/planche.jpg`
    et regarde-la avec Read. Pour voir un moment précis signalé par le contrôle : `--preview 12.4,13.0`.
    Corrige ce qui ne va pas, puis refais contrôle et aperçu (1 ou 2 tours au plus : la vidéo est attendue, vise 20 minutes en tout, 30 si tu crées des assets ou un décor ; l'aperçu efface tout seul les anciennes images). À vérifier sur chaque image :

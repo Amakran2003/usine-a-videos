@@ -4,7 +4,7 @@ Mémoire : data/memoire/ = l'archive (releves.jsonl, bilans.jsonl, commentaires.
 data/lecons.json = la mémoire actuelle (courte, consolidée par Claude à chaque bilan, réutilisée partout).
 Chaque bilan n'envoie à Claude que le nouveau (vidéos récentes, nouveaux commentaires) + le palmarès + la mémoire actuelle.
 
-1. relever()  : lit TikTok Studio (pipeline/tiktok/stats.js, lecture seule) et garde l'historique dans data/stats.json
+1. relever()  : lit TikTok Studio (commun/tiktok/stats.js, lecture seule) et garde l'historique dans data/stats.json
 2. courbe()   : où les gens partent, en face de ce que la voix disait et de ce que l'écran montrait à ce moment-là
 3. analyser() : bilan par Claude (constats, pourquoi, leçons, ce qui plaît, parties 2) gardé dans data/lecons.json
 4. lecons_texte() / suite_a_faire() : réutilisés pour les prochains sujets, scripts, plans 3D et parties 2
@@ -12,8 +12,8 @@ Chaque bilan n'envoie à Claude que le nouveau (vidéos récentes, nouveaux comm
 import os, re, json, shutil, fcntl, subprocess, datetime, pathlib, unicodedata
 from ville import env, log, say, DATA, claude, format_texte
 
-ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent.parent))
-SCRIPT = ROOT / "pipeline" / "tiktok" / "stats.js"
+ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent))
+SCRIPT = ROOT / "commun" / "tiktok" / "stats.js"
 SESSION = DATA / "tiktok_session.json"
 FICHIER, LECONS = DATA / "stats.json", DATA / "lecons.json"
 NB_VIDEOS = 8                 # dernières vidéos relevées à chaque fois
@@ -403,7 +403,7 @@ def bilan(manuel=True):
     """/stats (manuel) ou le bilan du soir : relevé des stats ; le soir, la collection d'inspiration aussi ; puis bilan par Claude et résumé."""
     import inspiration
     if not SESSION.exists():
-        if manuel: say("Pas de session TikTok sur le serveur : relance pipeline/tiktok/connexion.js sur ton ordinateur pour que je puisse lire tes stats.")
+        if manuel: say("Pas de session TikTok sur le serveur : relance commun/tiktok/connexion.js sur ton ordinateur pour que je puisse lire tes stats.")
         else: log.info("bilan du jour sauté : pas de session TikTok")
         return
     mem = relever(); lc = charger_lecons(); nouvelles = []

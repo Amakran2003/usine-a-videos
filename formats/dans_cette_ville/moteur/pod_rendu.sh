@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dans le pod RunPod (lancé par pipeline/ville/gpu.py, image mcr.microsoft.com/playwright) : installe les pilotes graphiques et ffmpeg,
+# Dans le pod RunPod (lancé par commun/gpu.py, image mcr.microsoft.com/playwright) : installe les pilotes graphiques et ffmpeg,
 # vérifie que Chromium dessine sur le GPU NVIDIA, puis rend la vidéo en haute qualité dans /work/sortie.mp4.
 # Usage : pod_rendu.sh <dossier_video> <morceaux_paralleles> [de_s] [a_s]
 # État dans /work/etat (lu par gpu.py) : installation → gpu → rendu → fini, ou « erreur : … ». Journaux : /work/*.log
@@ -22,12 +22,12 @@ export __GLX_VENDOR_LIBRARY_NAME=nvidia
 
 etat gpu
 { nvidia-smi -L; vulkaninfo --summary; ls -l /etc/vulkan/icd.d /usr/share/vulkan/icd.d /usr/share/glvnd/egl_vendor.d; } > /work/diag.log 2>&1
-node pipeline/roblox/gpu_sonde.js > /work/gpu.json 2> /work/sonde.log || echec "Chromium ne dessine pas sur le GPU (sonde.log)"
+node formats/dans_cette_ville/moteur/gpu_sonde.js > /work/gpu.json 2> /work/sonde.log || echec "Chromium ne dessine pas sur le GPU (sonde.log)"
 VILLE_GPU_ARGS="$(node -e 'process.stdout.write(JSON.stringify(require("/work/gpu.json").args))')"; export VILLE_GPU_ARGS
 
 etat rendu
 EXTRA=(); [ -n "$DE" ] && EXTRA+=(--from "$DE"); [ -n "$A" ] && EXTRA+=(--to "$A")
-node pipeline/roblox/render3d.js "$V" --gpu --hq --workers "$MORCEAUX" --out /work/sortie.mp4 "${EXTRA[@]}" > /work/rendu.log 2>&1 \
+node formats/dans_cette_ville/moteur/render3d.js "$V" --gpu --hq --workers "$MORCEAUX" --out /work/sortie.mp4 "${EXTRA[@]}" > /work/rendu.log 2>&1 \
   || echec "rendu (rendu.log)"
 sha256sum /work/sortie.mp4 | cut -d' ' -f1 > /work/sortie.sha256
 etat fini

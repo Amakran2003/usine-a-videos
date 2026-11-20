@@ -1,8 +1,8 @@
 // Connexion à TikTok, à lancer UNE fois sur ton ordinateur (pas sur le serveur) :
-//   node pipeline/tiktok/connexion.js [fichier_session.json]
+//   node commun/tiktok/connexion.js [fichier_session.json]
 // Une fenêtre Chrome s'ouvre : connecte-toi à TikTok comme d'habitude (mot de passe, code, captcha…).
 // Dès que tu es connecté, la session est enregistrée dans le fichier (par défaut tiktok_session.json),
-// puis copiée sur le serveur dans pipeline/ville/data/tiktok_session.json. Ton mot de passe n'est jamais lu ni stocké.
+// puis copiée sur le serveur dans commun/data/tiktok_session.json. Ton mot de passe n'est jamais lu ni stocké.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 
 const OUT = path.resolve(process.argv[2] || 'tiktok_session.json');

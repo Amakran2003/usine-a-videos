@@ -11,7 +11,7 @@ import requests
 import serveur
 from ville import env, reglage, say, DATA, EL_API, log, MODELE_DEFAUT, EFFORT_DEFAUT, format_texte
 
-SCRIPT = serveur.ROOT / "pipeline" / "tiktok" / "inspiration.js"
+SCRIPT = serveur.ROOT / "commun" / "tiktok" / "inspiration.js"
 SESSION = DATA / "tiktok_session.json"
 DOSSIER = DATA / "inspiration"; DOSSIER.mkdir(exist_ok=True)
 IGNOREES = DOSSIER / "ignorees.json"                   # {id: {"raison": …, "essais": n}} : tes vidéos, et celles qui ratent trop souvent

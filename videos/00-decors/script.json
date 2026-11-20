@@ -1,5 +1,5 @@
 {
- "title": "Aperçu d'un décor : node pipeline/roblox/render3d.js videos/00-decors --preview shots --theme <nom>",
+ "title": "Aperçu d'un décor : node formats/dans_cette_ville/moteur/render3d.js videos/00-decors --preview shots --theme <nom>",
  "theme": "classique",
  "segments": [
   {"text": "Rue", "shots": ["rue"]},

@@ -92,7 +92,7 @@ def say(text, **kw):
         r = tg("sendMessage", chat_id=chat(), text=part, **(kw if i == len(parts) - 1 else {k: v for k, v in kw.items() if k != "reply_markup"}))
     return r
 
-# ---------------- décors (pipeline/roblox/themes.json, partagé avec le moteur 3D) ----------------
+# ---------------- décors (formats/dans_cette_ville/moteur/themes.json, partagé avec le moteur 3D) ----------------
 THEMES_F = HERE.parent / "roblox" / "themes.json"
 def themes():
     """Les décors, relus à chaque fois : le réalisateur peut en créer de nouveaux."""
@@ -657,7 +657,7 @@ def guide():
 /inspiration
   Ta collection TikTok d'inspiration : chaque soir avec le bilan (ou tout de suite avec cette commande), je télécharge les nouvelles vidéos que tu y as rangées, je les transcris, je mesure leur débit et leur rythme, Claude regarde leurs images et lit leurs commentaires, et ce qui les fait marcher rejoint la mémoire (jamais leurs histoires). Les tiennes sont ignorées : leurs stats sont déjà lues.
 /gpu
-  Le rendu sur un GPU loué chez RunPod : environ 5 à 10 min par vidéo au lieu d'une heure, et en haute qualité (ombres fines, ombres douces dans les coins, bords lisses, couleurs plus vives). Actif dès que ta clé RunPod est enregistrée (sur ton ordinateur : ssh -t amakran@100.79.192.62 'cd ~/ville/pipeline/ville && .venv/bin/python gpu.py cle'). Chaque vidéo loue le GPU le moins cher disponible, puis le serveur loué est supprimé. Budget total réglable (RUNPOD_BUDGET, 15 $ par défaut) : une fois dépensé, je rends sur le serveur. Si le GPU rate, je rends aussi sur le serveur.
+  Le rendu sur un GPU loué chez RunPod : environ 5 à 10 min par vidéo au lieu d'une heure, et en haute qualité (ombres fines, ombres douces dans les coins, bords lisses, couleurs plus vives). Actif dès que ta clé RunPod est enregistrée (sur ton ordinateur : ssh -t amakran@100.79.192.62 'cd ~/ville/commun && .venv/bin/python gpu.py cle'). Chaque vidéo loue le GPU le moins cher disponible, puis le serveur loué est supprimé. Budget total réglable (RUNPOD_BUDGET, 15 $ par défaut) : une fois dépensé, je rends sur le serveur. Si le GPU rate, je rends aussi sur le serveur.
   /gpu : dépensé, budget, dernier rendu · /gpu off : tout sur le serveur · /gpu on : de nouveau sur GPU · /gpu test : essai de 10 s, envoyé ici avec le temps et le coût.
 /statut (ou /serveur)
   Est-ce le bon moment pour une vidéo ? Ta CI, le processeur, la mémoire, la vidéo en cours (étape, % du rendu, depuis quand), la file d'attente, les vidéos du jour (terminées, publiées, ratées) et tes réglages.

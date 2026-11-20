@@ -1,6 +1,6 @@
 // Lit ta collection TikTok d'inspiration (lecture seule : rien n'est modifié, la session n'est pas réécrite)
 // et télécharge les nouvelles vidéos des autres créateurs, avec leurs chiffres et leurs commentaires (sans les pseudos).
-//   node pipeline/tiktok/inspiration.js <session.json> <url de la collection> <dossier> <connues.json> [max, 5 par défaut]
+//   node commun/tiktok/inspiration.js <session.json> <url de la collection> <dossier> <connues.json> [max, 5 par défaut]
 // connues.json : ["id", …] déjà analysées ou ignorées. Pour chaque nouvelle vidéo : <dossier>/<id>/video.mp4 et meta.json.
 // Tes propres vidéos (même compte que la collection) sont ignorées : leurs stats sont lues ailleurs (stats.js).
 // Sortie (une ligne JSON) : {"ok": true, "nouvelles": [id…], "miennes": [id…], "echecs": [{id, erreur}]}
@@ -92,7 +92,7 @@ function meta(id, it, commentaires) {
   const sortie = { ok: true, nouvelles: [], miennes: [], echecs: [] };
   try {
     await p.goto(COLLECTION, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(ATTENTE_MS); await fermer(p);
-    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance pipeline/tiktok/connexion.js sur ton ordinateur' }, 1); }
+    if (/\/login/.test(p.url())) { await b.close(); fin({ ok: false, error: 'session TikTok expirée : relance commun/tiktok/connexion.js sur ton ordinateur' }, 1); }
     for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, 4000); await p.waitForTimeout(1200); }   // toute la collection
     const liens = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="/video/"]')].map(a => a.href.split('?')[0]))]);
     const aFaire = liens.map(u => ({ u, id: (u.match(/\/video\/(\d+)/) || [])[1] })).filter(x => x.id && !connues.has(x.id));

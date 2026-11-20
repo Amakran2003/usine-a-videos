@@ -3,7 +3,7 @@ Les vidéos ⚡ prioritaires passent d'abord, à fond ; les 🌙 en douceur n'ut
 
 Pour chaque histoire choisie dans Telegram (data/file_attente/*.json) :
   1. prépare videos/<histoire>/ (script au format du moteur, temps de chaque mot, voix en wav)
-  2. Claude Code (ton abonnement) écrit les plans 3D en suivant pipeline/roblox/AGENT_VIDEO.md et vérifie des aperçus
+  2. Claude Code (ton abonnement) écrit les plans 3D en suivant formats/dans_cette_ville/moteur/AGENT_VIDEO.md et vérifie des aperçus
   3. rendu image par image (Chromium sans écran), musique + bruitages, mixage, compression pour Telegram
   4. envoi de la vidéo sur Telegram
 
@@ -14,8 +14,8 @@ import os, sys, json, re, html, time, shutil, signal, pathlib, subprocess, datet
 import ville, publication, serveur
 from ville import env, log, DATA, say, tg, chat
 
-ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent.parent))
-MOTEUR = ROOT / "pipeline" / "roblox"
+ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent))
+MOTEUR = ROOT / "formats" / "dans_cette_ville" / "moteur"
 FILE = serveur.FILE
 LEAD = 0.35
 DUREE_MIN = 61.5                                        # plus d'une minute (monétisation) : le dernier plan est tenu plus longtemps si besoin
@@ -58,10 +58,10 @@ THEMES_F = MOTEUR / "themes.json"
 # Chemins ABSOLUS (« //chemin » pour Claude Code) : une règle « ./ » se lit depuis le dossier courant de l'agent, qui change dès qu'il fait
 # un cd (vu le 17/11 : ses écritures de shots.js refusées, et l'interdiction de lire .env qui ne s'appliquait plus).
 _R = "/" + str(ROOT)
-OUTILS_AGENT = ["Read", "Glob", "Grep", f"Write({_R}/videos/**)", f"Edit({_R}/videos/**)", f"Write({_R}/pipeline/roblox/assets/**)", f"Edit({_R}/pipeline/roblox/assets/**)",
-                f"Edit({_R}/pipeline/roblox/themes.json)", "Bash(node pipeline/roblox/render3d.js:*)", f"Bash(node {ROOT}/pipeline/roblox/render3d.js:*)",
+OUTILS_AGENT = ["Read", "Glob", "Grep", f"Write({_R}/videos/**)", f"Edit({_R}/videos/**)", f"Write({_R}/formats/dans_cette_ville/moteur/assets/**)", f"Edit({_R}/formats/dans_cette_ville/moteur/assets/**)",
+                f"Edit({_R}/formats/dans_cette_ville/moteur/themes.json)", "Bash(node formats/dans_cette_ville/moteur/render3d.js:*)", f"Bash(node {ROOT}/formats/dans_cette_ville/moteur/render3d.js:*)",
                 "Bash(montage:*)", "Bash(ls:*)", "Bash(mkdir:*)"]
-INTERDITS_AGENT = [f"Read({_R}/pipeline/ville/.env)", f"Read({_R}/pipeline/ville/data/**)", f"Write({_R}/videos/02-roblox-test-ballons/**)", f"Edit({_R}/videos/02-roblox-test-ballons/**)"]
+INTERDITS_AGENT = [f"Read({_R}/commun/.env)", f"Read({_R}/commun/data/**)", f"Write({_R}/videos/02-roblox-test-ballons/**)", f"Edit({_R}/videos/02-roblox-test-ballons/**)"]
 
 def catalogue_assets():
     """« - nom : description » de chaque asset (la 1re ligne de commentaire du fichier)."""
@@ -88,11 +88,11 @@ def agent(vdir: pathlib.Path, reprise=None):
     """Le réalisateur écrit les plans, puis le contrôle les relit et lui renvoie les problèmes. reprise = (session, consigne) : reprend une session."""
     import ligne
     rel = vdir.relative_to(ROOT)
-    prompt = (f"Fabrique les plans 3D de la vidéo {rel} en suivant exactement pipeline/roblox/AGENT_VIDEO.md (lis-le d'abord, "
+    prompt = (f"Fabrique les plans 3D de la vidéo {rel} en suivant exactement formats/dans_cette_ville/moteur/AGENT_VIDEO.md (lis-le d'abord, "
               f"puis l'exemple videos/02-roblox-test-ballons). Le script est {rel}/script.json, les temps sont dans {rel}/build/timings.json. "
               "La ville a son propre décor (theme et decor dans script.json) : suis la section « Le décor » de AGENT_VIDEO.md. "
               "Reste à la racine (ne fais pas de cd : les commandes sont prévues depuis la racine). Quand le contrôle (--controle) ne trouve plus de problème et que les aperçus sont bons, termine (ne lance pas le rendu complet).\n\n" + ligne.texte()
-              + "\nBIBLIOTHÈQUE D'ASSETS (pipeline/roblox/assets/, voir « La bibliothèque d'assets » dans AGENT_VIDEO.md) : réutilise ce qui convient, "
+              + "\nBIBLIOTHÈQUE D'ASSETS (formats/dans_cette_ville/moteur/assets/, voir « La bibliothèque d'assets » dans AGENT_VIDEO.md) : réutilise ce qui convient, "
               "crée dans la bibliothèque ce qui manque (personnage, monstre, animal, véhicule, objet, bâtiment…), carte blanche.\n" + catalogue_assets()
               + ("\nCi-dessous, les leçons tirées des stats de notre public. Tu es le réalisateur : applique ce qui concerne l'image "
                  "(premier plan, cadrage, caméra, rythme des plans, lumière, décor, ce qu'on voit quand les gens décrochent). "
@@ -121,7 +121,7 @@ def agent(vdir: pathlib.Path, reprise=None):
             if not session: log.warning("contrôle : pas de session à reprendre pour corriger"); break
             log.info("contrôle %s, tour %d : %d problème(s), l'agent corrige", vdir.name, tour, c["problemes"])
             r = lancer(f"Le contrôle automatique a relu toute ta vidéo : {c['problemes']} problème(s). Corrige chacun dans shots.js "
-                       f"(caméra, figurants, objets), relance « node pipeline/roblox/render3d.js {rel} --controle » jusqu'à ce qu'il n'y ait "
+                       f"(caméra, figurants, objets), relance « node formats/dans_cette_ville/moteur/render3d.js {rel} --controle » jusqu'à ce qu'il n'y ait "
                        "plus de problème, regarde un aperçu des plans changés, puis termine (ne lance pas le rendu complet).\n\n" + c["rapport"], session)
             journal.append(r.stdout or r.stderr)
         else:

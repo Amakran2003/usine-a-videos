@@ -1,18 +1,18 @@
 // Banc d'essai des assets vivants (yeux, expressions) et de ceux qui s'ajustent au corps des personnages
-// (référence : node pipeline/roblox/render3d.js videos/04-assets --preview shots).
-import * as Chien from '/pipeline/roblox/assets/chien.js';
-import * as Lezard from '/pipeline/roblox/assets/lezard.js';
-import * as Pingouin from '/pipeline/roblox/assets/pingouin.js';
-import * as Mouette from '/pipeline/roblox/assets/mouette.js';
-import * as Manique from '/pipeline/roblox/assets/manique-poule.js';
-import * as Nuage from '/pipeline/roblox/assets/nuage.js';
-import * as Robot from '/pipeline/roblox/assets/robot-livreur.js';
-import * as Armure from '/pipeline/roblox/assets/armure-doree.js';
-import * as Chaise from '/pipeline/roblox/assets/chaise-maitre-nageur.js';
-import * as Pupitre from '/pipeline/roblox/assets/pupitre.js';
-import * as Transat from '/pipeline/roblox/assets/transat.js';
-import * as Chapeau from '/pipeline/roblox/assets/chapeau-cowboy.js';
-import * as Glaciere from '/pipeline/roblox/assets/glaciere-roulettes.js';
+// (référence : node formats/dans_cette_ville/moteur/render3d.js videos/04-assets --preview shots).
+import * as Chien from '/formats/dans_cette_ville/moteur/assets/chien.js';
+import * as Lezard from '/formats/dans_cette_ville/moteur/assets/lezard.js';
+import * as Pingouin from '/formats/dans_cette_ville/moteur/assets/pingouin.js';
+import * as Mouette from '/formats/dans_cette_ville/moteur/assets/mouette.js';
+import * as Manique from '/formats/dans_cette_ville/moteur/assets/manique-poule.js';
+import * as Nuage from '/formats/dans_cette_ville/moteur/assets/nuage.js';
+import * as Robot from '/formats/dans_cette_ville/moteur/assets/robot-livreur.js';
+import * as Armure from '/formats/dans_cette_ville/moteur/assets/armure-doree.js';
+import * as Chaise from '/formats/dans_cette_ville/moteur/assets/chaise-maitre-nageur.js';
+import * as Pupitre from '/formats/dans_cette_ville/moteur/assets/pupitre.js';
+import * as Transat from '/formats/dans_cette_ville/moteur/assets/transat.js';
+import * as Chapeau from '/formats/dans_cette_ville/moteur/assets/chapeau-cowboy.js';
+import * as Glaciere from '/formats/dans_cette_ville/moteur/assets/glaciere-roulettes.js';
 
 let WD, A, P, arm, mq;
 const X = -3.5, Z = 3, PI = Math.PI;           // coin de rue filmé ; tout regarde vers -z (la caméra)

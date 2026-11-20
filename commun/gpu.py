@@ -1,4 +1,4 @@
-"""Rendu 3D sur un GPU loué chez RunPod : quelques minutes au lieu d'une heure, et en haute qualité (pipeline/roblox/qualite.js :
+"""Rendu 3D sur un GPU loué chez RunPod : quelques minutes au lieu d'une heure, et en haute qualité (formats/dans_cette_ville/moteur/qualite.js :
 occlusion ambiante, ombres fines, sur-échantillonnage). Actif dès que RUNPOD_API_KEY est dans .env (sauf RENDU_GPU=off, ou /gpu off).
 
 Pour chaque vidéo : on loue le GPU le moins cher disponible (sous RUNPOD_PRIX_MAX $/h, Community Cloud d'abord) avec l'image officielle
@@ -23,8 +23,8 @@ from ville import env, reglage, ecrire_env, log, DATA, say, tg, chat
 
 API = "https://api.runpod.io/v2"
 IMAGE = "mcr.microsoft.com/playwright:v1.65.1-noble"   # même version de Playwright que sur le serveur
-ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent.parent))
-MOTEUR = ROOT / "pipeline" / "roblox"
+ROOT = pathlib.Path(env("VILLE_ROOT", pathlib.Path(__file__).resolve().parent.parent))
+MOTEUR = ROOT / "formats" / "dans_cette_ville" / "moteur"
 SUIVI = DATA / "gpu.json"                               # {"depense": $, "rendus": [...]}
 PREFIXE, PREFIXE_TEST = "ville-rendu-", "ville-test-"
 BUDGET_DEFAUT, PRIX_MAX_DEFAUT = 15.0, 0.5
@@ -149,9 +149,12 @@ def paquet(vdir: pathlib.Path) -> bytes:
     with tarfile.open(fileobj=buf, mode="w:gz") as t:
         # tous les .js du moteur (le 19/11, personnage.js manquait : le rendu GPU aurait planté), plus la page, les décors et le script du pod
         for f in sorted({*(p.name for p in MOTEUR.glob("*.js")), "index.html", "themes.json", "pod_rendu.sh"}):
-            t.add(MOTEUR / f, arcname=f"pipeline/roblox/{f}")
-        for d in (MOTEUR / "vendor", MOTEUR / "assets", ROOT / "pipeline" / "fonts"): t.add(d, arcname=str(d.relative_to(ROOT)))
+            t.add(MOTEUR / f, arcname=f"formats/dans_cette_ville/moteur/{f}")
+        for d in (MOTEUR / "vendor", MOTEUR / "assets", ROOT / "commun" / "polices"): t.add(d, arcname=str(d.relative_to(ROOT)))
         for f in [*vdir.glob("*.js"), *vdir.glob("*.json"), vdir / "build" / "timings.json"]: t.add(f, arcname=str(f.relative_to(ROOT)))
+        # anciens chemins (avant la réorganisation du 20/11) : les vidéos d'avant importent encore /pipeline/roblox/assets/…
+        for ancien, cible in (("pipeline/roblox", "../formats/dans_cette_ville/moteur"), ("pipeline/fonts", "../commun/polices")):
+            lien = tarfile.TarInfo(ancien); lien.type = tarfile.SYMTYPE; lien.linkname = cible; t.addfile(lien)
     return buf.getvalue()
 
 def envoyer(pod, donnees: bytes):
@@ -241,7 +244,7 @@ def rendre(vdir: pathlib.Path, etape=lambda texte: None, sortie: pathlib.Path = 
             _attendre(pod, t0, etape); resume["demarrage_s"] = round(time.time() - t0)
             etape("rendu 3D sur GPU : envoi des plans"); envoyer(pod, donnees)
             morceaux = int(reglage("RUNPOD_MORCEAUX", "0") or 0) or max(1, min(MORCEAUX_MAX, int(vcpu) // 2))
-            sh(pod, f"cd /work/ville && setsid nohup bash pipeline/roblox/pod_rendu.sh {shlex.quote(rel)} {morceaux} {de if de is not None else ''} "
+            sh(pod, f"cd /work/ville && setsid nohup bash formats/dans_cette_ville/moteur/pod_rendu.sh {shlex.quote(rel)} {morceaux} {de if de is not None else ''} "
                     f"{a if a is not None else ''} > /work/pod.log 2>&1 < /dev/null & echo lancé")
             resume["phases_s"] = _suivre(pod, rel, t0, etape, progression)
             etape("rendu 3D sur GPU : rapatriement de la vidéo")
@@ -267,7 +270,7 @@ def rendre(vdir: pathlib.Path, etape=lambda texte: None, sortie: pathlib.Path = 
 def texte():
     s = suivi(); dernier = (s.get("rendus") or [None])[-1]
     if not cle(): return ("🖥️ Rendu GPU (RunPod) : pas encore de clé.\nPour l'ajouter, sur ton ordinateur :\n"
-                          "ssh -t amakran@100.79.192.62 'cd ~/ville/pipeline/ville && .venv/bin/python gpu.py cle'")
+                          "ssh -t amakran@100.79.192.62 'cd ~/ville/commun && .venv/bin/python gpu.py cle'")
     L = [f"🖥️ Rendu GPU (RunPod) : {'✅ actif' if actif() else '⏸️ coupé (/gpu on pour le remettre)'}",
          f"• Dépensé : {s.get('depense', 0):.2f} $ sur un budget de {budget():g} $ (reste {max(0, reste()):.2f} $)",
          f"• Prix maximum : {prix_max():g} $/h par GPU, haute qualité"]
