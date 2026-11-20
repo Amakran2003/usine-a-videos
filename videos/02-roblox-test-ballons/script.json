@@ -1,0 +1,30 @@
+{
+ "title": "Dans cette ville, chaque pensée devient un ballon",
+ "lead_in": 0.2,
+ "tail": 1.4,
+ "segments": [
+  {"text": "Dans cette ville, chaque fois que quelqu'un pense à toi, un ballon apparaît au-dessus de ta tête.", "shots": ["town_wide", "pop_close"], "pause": 0.25},
+  {"text": "Les bébés en ont des dizaines.", "shots": ["baby"]},
+  {"text": "Le maire en a tellement qu'il porte des chaussures en plomb pour ne pas s'envoler.", "shots": ["mayor", "mayor_feet"]},
+  {"text": "Mamie Josette, elle, en a trois cents.", "shots": ["josette"]},
+  {"text": "Elle tricote une écharpe pour chaque enfant du quartier.", "shots": ["josette_scarf"]},
+  {"text": "Ici, tout le monde compte ses ballons. Le matin, on lève les yeux avant même de se brosser les dents.", "shots": ["kids_compare", "look_up"], "pause": 0.4},
+  {"text": "Et puis il y avait Nino, onze ans.", "shots": ["nino_intro"]},
+  {"text": "Zéro ballon. Jamais un seul.", "shots": ["nino_close", "nino_sky"]},
+  {"text": "À l'école, on l'appelait Tête Vide.", "shots": ["school_mock"], "pause": 0.4},
+  {"text": "Pourtant, Nino pensait à tout le monde.", "shots": ["nino_window"]},
+  {"text": "Au boulanger qui se lève à quatre heures.", "shots": ["baker"]},
+  {"text": "À la voisine qui vit toute seule.", "shots": ["neighbor"]},
+  {"text": "Même à ceux qui se moquaient de lui.", "shots": ["bully_pop"]},
+  {"text": "Chaque fois, quelque part, un ballon apparaissait. Mais jamais au-dessus de sa tête à lui.", "shots": ["nino_walk", "nino_alone"], "pause": 0.5},
+  {"text": "Un jour de grand vent, Mamie Josette traversait la place.", "shots": ["storm_square"]},
+  {"text": "Une rafale. Trois cents ballons. Et ses pieds ont quitté le sol.", "shots": ["gust", "josette_lift", "josette_feet"]},
+  {"text": "Toute la ville a couru. Mais personne n'osait s'approcher, de peur de s'envoler avec elle.", "shots": ["crowd_run", "crowd_hesitate"]},
+  {"text": "Nino, lui, n'avait rien à perdre.", "shots": ["nino_decide"]},
+  {"text": "Il a grimpé au lampadaire et il a attrapé sa main.", "shots": ["nino_climb", "nino_grab"], "pause": 0.5},
+  {"text": "Ce soir-là, toute la ville a pensé à lui.", "shots": ["evening_town"]},
+  {"text": "Et le lendemain matin, Nino a levé les yeux.", "shots": ["nino_morning"]},
+  {"text": "Un ballon. Puis deux. Puis mille.", "shots": ["balloon_one", "balloons_many"], "pause": 0.5},
+  {"text": "Les gens qui pensent le plus aux autres sont souvent ceux à qui personne ne pense.", "shots": ["final_wide"]}
+ ]
+}

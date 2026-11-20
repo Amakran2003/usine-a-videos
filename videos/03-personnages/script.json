@@ -1,0 +1,120 @@
+{
+ "title": "Les personnages et leurs visages : node pipeline/roblox/render3d.js videos/03-personnages --preview shots",
+ "theme": "classique",
+ "segments": [
+  {
+   "text": "Groupe",
+   "shots": [
+    "groupe"
+   ]
+  },
+  {
+   "text": "Saut",
+   "shots": [
+    "saut"
+   ]
+  },
+  {
+   "text": "Parle",
+   "shots": [
+    "parle"
+   ]
+  },
+  {
+   "text": "smile",
+   "shots": [
+    "v_smile"
+   ]
+  },
+  {
+   "text": "grin",
+   "shots": [
+    "v_grin"
+   ]
+  },
+  {
+   "text": "laugh",
+   "shots": [
+    "v_laugh"
+   ]
+  },
+  {
+   "text": "sad",
+   "shots": [
+    "v_sad"
+   ]
+  },
+  {
+   "text": "cry",
+   "shots": [
+    "v_cry"
+   ]
+  },
+  {
+   "text": "shock",
+   "shots": [
+    "v_shock"
+   ]
+  },
+  {
+   "text": "scared",
+   "shots": [
+    "v_scared"
+   ]
+  },
+  {
+   "text": "worried",
+   "shots": [
+    "v_worried"
+   ]
+  },
+  {
+   "text": "determined",
+   "shots": [
+    "v_determined"
+   ]
+  },
+  {
+   "text": "angry",
+   "shots": [
+    "v_angry"
+   ]
+  },
+  {
+   "text": "love",
+   "shots": [
+    "v_love"
+   ]
+  },
+  {
+   "text": "stars",
+   "shots": [
+    "v_stars"
+   ]
+  },
+  {
+   "text": "smug",
+   "shots": [
+    "v_smug"
+   ]
+  },
+  {
+   "text": "wink",
+   "shots": [
+    "v_wink"
+   ]
+  },
+  {
+   "text": "sleepy",
+   "shots": [
+    "v_sleepy"
+   ]
+  },
+  {
+   "text": "neutral",
+   "shots": [
+    "v_neutral"
+   ]
+  }
+ ]
+}

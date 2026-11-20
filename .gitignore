@@ -1,0 +1,27 @@
+# Secrets : jamais sur GitHub
+.env
+*.env
+**/data/tiktok_session.json
+
+# Données du bot (mémoire, stats, histoires, voix, collection d'inspiration) : elles vivent sur le serveur
+pipeline/ville/data/
+
+# Vidéos produites et fichiers de rendu
+videos/20*/
+videos/essai*/
+videos/_*/
+videos/**/build/*
+!videos/**/build/timings.json
+*.mp4
+*.wav
+
+# Musique de fond (39 Mo, sur le serveur et sur le Mac)
+pipeline/roblox/musique/
+
+# Environnements et caches
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+sauvegardes/
